@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060913">
+  <meta name="description" content="Nageshwar AI Tech — AI research and development, intelligent automation, next-generation SaaS, cloud computing and enterprise cybersecurity.">
+  <title>Nageshwar AI Tech | Building for 2034 & Beyond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: #0c1222;
+      --cyan: #00F0FF;
+      --purple: #7000FF;
+      --text: #f4f7ff;
+      --muted: #929bb1;
+      --border: rgba(255,255,255,.09);
+      --gradient: linear-gradient(120deg, #00F0FF, #7000FF);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, sans-serif; line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, 90%); margin: 0 auto; }
+    .background-glow {
+      position: fixed; width: 440px; height: 440px; border-radius: 50%;
+      filter: blur(150px); opacity: .12; pointer-events: none; z-index: -1;
+    }
+    .glow-one { background: var(--cyan); top: -200px; left: -200px; }
+    .glow-two { background: var(--purple); right: -220px; top: 38%; }
+    .grid-background {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .12;
+      background-image: linear-gradient(rgba(0,240,255,.07) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0,240,255,.07) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    /* Navigation */
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      background: rgba(6,9,19,.88); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      font: 700 19px "Space Grotesk", sans-serif; letter-spacing: -.7px;
+    }
+    .brand-icon {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 11px; color: #050913; background: var(--gradient);
+      box-shadow: 0 0 25px rgba(0,240,255,.25); font-weight: 800;
+    }
+    .brand-name span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--muted); font-size: 13px; transition: color .25s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links .nav-cta {
+      padding: 10px 16px; border: 1px solid rgba(0,240,255,.45);
+      border-radius: 8px; color: var(--cyan);
+    }
+    .menu-toggle {
+      display: none; border: 0; background: transparent; color: white;
+      font-size: 24px; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; padding: 150px 0 100px;
+      display: flex; align-items: center; text-align: center; position: relative;
+    }
+    .hero-content { max-width: 900px; margin: 0 auto; }
+    .status {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 30px;
+      padding: 9px 16px; border: 1px solid rgba(0,240,255,.24);
+      border-radius: 50px; background: rgba(0,240,255,.055);
+      color: var(--cyan); font-size: 12px; font-weight: 600;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 50% { opacity: .3; } }
+    .hero h1 {
+      margin-bottom: 25px; font: 700 clamp(43px,7vw,82px)/1.1 "Space Grotesk", sans-serif;
+      letter-spacing: -3px;
+    }
+    .gradient-text {
+      background: linear-gradient(100deg, #00F0FF 10%, #8a55ff 65%, #c18aff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-description {
+      max-width: 760px; margin: 0 auto; color: var(--muted);
+      font-size: 16px; line-height: 1.9;
+    }
+    .hero-buttons {
+      display: flex; justify-content: center; gap: 15px;
+      flex-wrap: wrap; margin-top: 37px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 23px; border-radius: 9px; font-size: 13px;
+      font-weight: 700; transition: .3s;
+    }
+    .btn-primary {
+      color: #050a14; background: var(--gradient);
+      box-shadow: 0 0 30px rgba(0,240,255,.15);
+    }
+    .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 0 40px rgba(0,240,255,.3); }
+    .btn-secondary { border: 1px solid var(--border); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hero-orbit {
+      position: absolute; width: 450px; height: 450px; left: 50%; top: 52%;
+      transform: translate(-50%,-50%); z-index: -1; pointer-events: none;
+      border: 1px solid rgba(0,240,255,.07); border-radius: 50%;
+    }
+    .hero-orbit::before, .hero-orbit::after {
+      content: ""; position: absolute; inset: 45px;
+      border: 1px solid rgba(112,0,255,.1); border-radius: 50%;
+    }
+    .hero-orbit::after { inset: 95px; border-color: rgba(0,240,255,.08); }
+
+    /* Shared sections */
+    section { padding: 100px 0; }
+    .section-heading { max-width: 690px; margin: 0 auto 55px; text-align: center; }
+    .eyebrow {
+      display: inline-block; margin-bottom: 15px; color: var(--cyan);
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+    }
+    .section-heading h2 {
+      margin-bottom: 14px; font: 700 clamp(31px,4vw,46px)/1.2 "Space Grotesk", sans-serif;
+      letter-spacing: -1.5px;
+    }
+    .section-heading p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+    /* Focus areas */
+    .focus-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .focus-card {
+      position: relative; overflow: hidden; padding: 32px; border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(140deg, rgba(17,26,45,.9), rgba(9,14,28,.95));
+      transition: transform .35s, border-color .35s, box-shadow .35s;
+    }
+    .focus-card::before {
+      content: ""; position: absolute; width: 180px; height: 180px;
+      top: -100px; right: -100px; border-radius: 50%;
+      background: var(--cyan); filter: blur(90px); opacity: 0; transition: opacity .35s;
+    }
+    .focus-card:hover {
+      transform: translateY(-6px); border-color: rgba(0,240,255,.45);
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+    .focus-card:hover::before { opacity: .18; }
+    .card-icon {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      margin-bottom: 23px; border-radius: 13px; color: var(--cyan);
+      background: rgba(0,240,255,.08); border: 1px solid rgba(0,240,255,.15);
+      font-size: 22px;
+    }
+    .focus-card h3 { margin-bottom: 11px; font: 600 19px "Space Grotesk", sans-serif; }
+    .focus-card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    /* Values */
+    .values-section { background: linear-gradient(180deg, transparent, rgba(112,0,255,.035), transparent); }
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .value-card {
+      padding: 35px 20px; border-radius: 13px; text-align: center;
+      border-bottom: 2px solid rgba(0,240,255,.5);
+      background: rgba(255,255,255,.025); transition: .3s;
+    }
+    .value-card:hover { transform: translateY(-5px); background: rgba(0,240,255,.045); }
+    .value-number {
+      margin-bottom: 13px; color: var(--cyan);
+      font: 700 34px "Space Grotesk", sans-serif;
+    }
+    .value-card h3 { font-size: 16px; font-weight: 600; }
+
+    /* Leadership */
+    .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
+    .team-card {
+      padding: 28px 19px; border: 1px solid var(--border); border-radius: 14px;
+      background: linear-gradient(145deg,#10182a,#090e1b); text-align: center; transition: .35s;
+    }
+    .team-card:hover {
+      transform: translateY(-7px); border-color: rgba(112,0,255,.6);
+      box-shadow: 0 10px 35px rgba(112,0,255,.12);
+    }
+    .avatar {
+      width: 76px; height: 76px; display: grid; place-items: center;
+      margin: 0 auto 19px; border-radius: 50%;
+      background: linear-gradient(135deg,rgba(0,240,255,.18),rgba(112,0,255,.3));
+      border: 1px solid rgba(0,240,255,.3);
+      font: 700 24px "Space Grotesk", sans-serif;
+    }
+    .team-card h3 { margin-bottom: 5px; font: 600 16px "Space Grotesk", sans-serif; }
+    .team-role { margin-bottom: 13px; color: var(--cyan); font-size: 11px; font-weight: 700; }
+    .team-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    /* Footer */
+    footer { padding: 55px 0 25px; border-top: 1px solid var(--border); background: rgba(5,8,17,.85); }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 35px; flex-wrap: wrap; padding-bottom: 40px;
+    }
+    .footer-brand { max-width: 340px; }
+    .footer-brand p { margin-top: 15px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .footer-column h4 { margin-bottom: 17px; font-size: 13px; }
+    .footer-column p, .footer-column a {
+      display: block; margin-bottom: 11px; color: var(--muted); font-size: 12px; transition: .3s;
+    }
+    .footer-column a:hover { color: var(--cyan); }
+    .social-links { display: flex; gap: 12px; margin-top: 15px; }
+    .social-links a {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 9px;
+      color: var(--muted); font-size: 15px; transition: .3s;
+    }
+    .social-links a:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;
+      padding-top: 22px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 11px;
+    }
+    .footer-bottom .future { color: var(--cyan); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .team-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { gap: 17px; }
+    }
+    @media (max-width: 650px) {
+      nav { height: 68px; }
+      .brand { font-size: 16px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; width: 100%;
+        padding: 22px 5%; flex-direction: column; align-items: stretch; gap: 18px;
+        background: #080e1c; border-bottom: 1px solid var(--border);
+      }
+      .nav-links.active { display: flex; }
+      .nav-links a { padding: 5px; }
+      .nav-links .nav-cta { text-align: center; }
+      .hero { min-height: 90vh; padding: 130px 0 75px; }
+      .hero h1 { letter-spacing: -2px; }
+      .hero-description { font-size: 14px; }
+      .hero-orbit { width: 300px; height: 300px; }
+      section { padding: 75px 0; }
+      .focus-grid, .values-grid, .team-grid { grid-template-columns: 1fr; }
+      .focus-card { padding: 25px; }
+      .section-heading { margin-bottom: 38px; }
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important; animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div class="grid-background"></div>
+
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a href="#home" class="brand" aria-label="Nageshwar AI Tech home">
+          <span class="brand-icon">N</span>
+          <span class="brand-name">NAGESHWAR <span>AI TECH</span></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#focus">R&amp;D Focus</a>
+          <a href="#values">Our Values</a>
+          <a href="#team">Leadership</a>
+          <a href="#contact" class="nav-cta">Connect With Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-orbit"></div>
+      <div class="container hero-content reveal">
+        <div class="status"><span class="status-dot"></span>R&amp;D Phase (2026–2033) | Global Launch: 2034</div>
+        <h1>Engineering Intelligence.<br><span class="gradient-text">Building Tomorrow.</span></h1>
+        <p class="hero-description">Empowering businesses worldwide through cutting-edge artificial intelligence, seamless digital experiences, and futuristic automation solutions.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> Explore GitHub R&amp;D <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a class="btn btn-secondary" href="#focus">Explore Our Vision <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Our Research &amp; Development</span>
+          <h2>Architecting the <span class="gradient-text">Future of Technology</span></h2>
+          <p>Exploring advanced technologies and engineering intelligent systems designed to transform the digital world.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card reveal">
+            <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+            <h3>AI &amp; Multi-Agent Automation</h3>
+            <p>Autonomous enterprise workflows and intelligent agent systems.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="card-icon"><i class="fa-solid fa-cubes"></i></div>
+            <h3>Next-Gen SaaS Products</h3>
+            <p>Scalable, cloud-native software solutions for global businesses.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="card-icon"><i class="fa-solid fa-cloud"></i></div>
+            <h3>Cloud &amp; GPU Computing</h3>
+            <p>High-performance AI infrastructure and distributed compute architecture.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Enterprise Cyber Security</h3>
+            <p>Zero-trust data defense, ethical security, and resilient digital bunkers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-section" id="values">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">What Drives Us</span>
+          <h2>Our Core <span class="gradient-text">Values</span></h2>
+          <p>Three foundational principles guiding every innovation we build.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value-card reveal"><div class="value-number">01</div><h3>Innovation First</h3></article>
+          <article class="value-card reveal"><div class="value-number">02</div><h3>Absolute Security</h3></article>
+          <article class="value-card reveal"><div class="value-number">03</div><h3>Client Success</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">The People Behind the Vision</span>
+          <h2>Founding <span class="gradient-text">Leadership</span></h2>
+          <p>A focused leadership team united by technology, innovation, security, and a global vision.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <div class="avatar">HJ</div>
+            <h3>Harsh Kumar Jha</h3>
+            <div class="team-role">Founder &amp; CEO</div>
+            <p>AI Architecture, Full-Stack Systems &amp; Global Vision</p>
+          </article>
+          <article class="team-card reveal">
+            <div class="avatar">DB</div>
+            <h3>Divyanshu Bisht</h3>
+            <div class="team-role">CISO</div>
+            <p>Cyber Defense &amp; Enterprise Data Security</p>
+          </article>
+          <article class="team-card reveal">
+            <div class="avatar">DR</div>
+            <h3>Dikshant Rawat</h3>
+            <div class="team-role">CMO</div>
+            <p>Global Marketing &amp; Strategic Growth</p>
+          </article>
+          <article class="team-card reveal">
+            <div class="avatar">HS</div>
+            <h3>Himanshu Sharma</h3>
+            <div class="team-role">COO</div>
+            <p>Corporate Frameworks &amp; Operations</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <span class="brand-icon">N</span>
+            <span class="brand-name">NAGESHWAR <span>AI TECH</span></span>
+          </a>
+          <p>Building intelligent technologies, secure digital experiences, and future-ready solutions for a connected world.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="#home">Home</a>
+          <a href="#focus">Research &amp; Development</a>
+          <a href="#values">Core Values</a>
+          <a href="#team">Leadership Team</a>
+        </div>
+        <div class="footer-column">
+          <h4>Location</h4>
+          <p><i class="fa-solid fa-location-dot"></i> Delhi / Noida, India</p>
+        </div>
+        <div class="footer-column">
+          <h4>Connect With Us</h4>
+          <div class="social-links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><i class="fa-solid fa-face-smile"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nageshwar AI Tech. Building for 2034 &amp; Beyond.</span>
+        <span class="future">Innovation • Security • Excellence</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // Close mobile navigation after selecting a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    // Reveal elements as they enter the viewport
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
