@@ -207,6 +207,32 @@
     .roadmap-card h3 { margin-bottom: 9px; font: 600 16px "Space Grotesk", sans-serif; }
     .roadmap-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
 
+    /* Active 2026 R&D highlight */
+    .active-rd-card {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 22px; margin-top: 24px; padding: 21px 24px;
+      border: 1px solid rgba(0,240,255,.22); border-radius: 14px;
+      background: linear-gradient(110deg, rgba(0,240,255,.075), rgba(112,0,255,.075));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    .active-rd-copy { min-width: 0; }
+    .active-rd-label {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px;
+      color: var(--cyan); font-size: 10px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .active-rd-label::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+    }
+    .active-rd-copy p { color: var(--text); font-size: 13px; line-height: 1.8; }
+    .active-rd-link {
+      flex: 0 0 auto; color: var(--cyan); font-size: 12px; font-weight: 700;
+      white-space: nowrap; transition: color .25s;
+    }
+    .active-rd-link:hover { color: #fff; }
+    .active-rd-link i { margin-left: 5px; }
+
     /* Leadership */
     .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
     .team-card {
@@ -248,6 +274,14 @@
       color: var(--muted); font-size: 15px; transition: .3s;
     }
     .social-links a:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+    .footer-column .footer-email {
+      display: inline-block; margin: 2px 0 12px; color: var(--cyan);
+      font-size: 12px; overflow-wrap: anywhere;
+    }
+    .footer-column .rd-contact-note {
+      max-width: 290px; margin-top: 8px; color: var(--muted);
+      font-size: 11px; line-height: 1.75;
+    }
     .footer-bottom {
       display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;
       padding-top: 22px; border-top: 1px solid var(--border);
@@ -285,6 +319,9 @@
       .focus-grid, .values-grid, .team-grid, .roadmap-grid { grid-template-columns: 1fr; }
       .focus-card { padding: 25px; }
       .roadmap-card { min-height: auto; }
+      .active-rd-card { align-items: flex-start; flex-direction: column; gap: 12px; padding: 19px; }
+      .active-rd-copy p { font-size: 12px; }
+      .active-rd-link { white-space: normal; }
       .section-heading { margin-bottom: 38px; }
       .footer-top { flex-direction: column; }
       .footer-bottom { flex-direction: column; text-align: center; }
@@ -332,7 +369,7 @@
         <h1>Engineering Intelligence.<br><span class="gradient-text">Building Tomorrow.</span></h1>
         <p class="hero-description">Empowering businesses worldwide through cutting-edge artificial intelligence, seamless digital experiences, and futuristic automation solutions.</p>
         <div class="hero-buttons">
-          <a class="btn btn-primary" href="https://github.com/hkumarjha024-a11y" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" href="https://github.com/hkumarjha024-a11y?tab=repositories" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-github"></i> Explore GitHub R&amp;D <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
           <a class="btn btn-secondary" href="#focus">Explore Our Vision <i class="fa-solid fa-arrow-down"></i></a>
@@ -416,6 +453,15 @@
             <p>Global Commercial Launch (Delhi / Noida, India)</p>
           </article>
         </div>
+        <div class="active-rd-card reveal">
+          <div class="active-rd-copy">
+            <span class="active-rd-label">2026 R&amp;D &amp; Open-Source Track</span>
+            <p><strong>Active R&amp;D Milestone (2026):</strong> Mastering C, Python, &amp; Core CS Foundations (Harvard CS50 Track) | Building Open-Source Repositories on GitHub</p>
+          </div>
+          <a class="active-rd-link" href="https://github.com/hkumarjha024-a11y?tab=repositories" target="_blank" rel="noopener noreferrer">
+            View live code <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -481,9 +527,10 @@
           <h4>Connect With Us</h4>
           <div class="social-links">
             <a href="https://github.com/hkumarjha024-a11y" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><i class="fa-solid fa-face-smile"></i></a>
+            <a href="mailto:hkumarjha024@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
           </div>
+          <a class="footer-email" href="mailto:hkumarjha024@gmail.com">hkumarjha024@gmail.com</a>
+          <p class="rd-contact-note">Currently in Deep R&amp;D &amp; Open-Source Phase (2026–2033). Global commercial contracts open in 2034.</p>
         </div>
       </div>
       <div class="footer-bottom">
