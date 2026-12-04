@@ -233,6 +233,23 @@
     .active-rd-link:hover { color: #fff; }
     .active-rd-link i { margin-left: 5px; }
 
+    /* Founding team equity */
+    .equity-structure {
+      max-width: 760px; margin: 30px auto 0; padding: 20px 24px;
+      text-align: center; border: 1px solid rgba(0,240,255,.18);
+      border-radius: 14px; background: rgba(0,240,255,.035);
+    }
+    .equity-structure h3 {
+      margin-bottom: 10px; color: var(--cyan); font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; letter-spacing: .5px;
+    }
+    .equity-structure p { color: var(--text); font-size: 12px; line-height: 1.9; }
+    .equity-structure p span { color: var(--cyan); padding: 0 5px; }
+    @media (max-width: 650px) {
+      .equity-structure { padding: 17px 12px; }
+      .equity-structure p { font-size: 11px; }
+    }
+
     /* Leadership */
     .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
     .team-card {
@@ -498,6 +515,11 @@
             <p>Corporate Frameworks &amp; Operations</p>
           </article>
         </div>
+        <div class="equity-structure reveal">
+          <h3>Equity Structure</h3>
+          <p>Harsh Kumar Jha — 70% <span>•</span> Divyanshu Bisht — 10%</p>
+          <p>Dikshant Rawat — 10% <span>•</span> Himanshu Sharma — 10%</p>
+        </div>
       </div>
     </section>
   </main>
@@ -582,3 +604,5 @@
   </script>
 </body>
 </html>
+
+     
