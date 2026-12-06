@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nageshwar-ai-tech-nexavision.me/sitemap.xml
