@@ -1,4 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060913">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%2230%25%22 cy=%2225%25%22 r=%2280%25%22%3E%3Cstop stop-color=%22%2300F0FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%23133D8F%22/%3E%3C/radialGradient%3E%3Cfilter id=%22b%22 x=%22-50%25%22 y=%22-50%25%22 width=%22200%25%22 height=%22200%25%22%3E%3CfeGaussianBlur stdDeviation=%223%22/%3E%3C/filter%3E%3C/defs%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22url(%23g)%22/%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22none%22 stroke=%22%2300F0FF%22 stroke-opacity=%22.8%22/%3E%3Ctext x=%2232%22 y=%2245%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2238%22 font-weight=%22800%22 fill=%22white%22 filter=%22url(%23b)%22%3EN%3C/text%3E%3Ctext x=%2232%22 y=%2245%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2238%22 font-weight=%22800%22 fill=%22white%22%3EN%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Nageshwar AI Tech — AI research and development, intelligent automation, next-generation SaaS, cloud computing and enterprise cybersecurity.">
+  <title>Nageshwar AI Tech | Building for 2034 & Beyond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: #0c1222;
+      --cyan: #00F0FF;
+      --purple: #7000FF;
+      --text: #f4f7ff;
+      --muted: #929bb1;
+      --border: rgba(255,255,255,.09);
+      --gradient: linear-gradient(120deg, #00F0FF, #7000FF);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, sans-serif; line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, 90%); margin: 0 auto; }
+    .background-glow {
+      position: fixed; width: 440px; height: 440px; border-radius: 50%;
+      filter: blur(150px); opacity: .12; pointer-events: none; z-index: -1;
+    }
+    .glow-one { background: var(--cyan); top: -200px; left: -200px; }
+    .glow-two { background: var(--purple); right: -220px; top: 38%; }
+    .grid-background {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .12;
+      background-image: linear-gradient(rgba(0,240,255,.07) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0,240,255,.07) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
 
+    /* Navigation */
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      background: rgba(6,9,19,.88); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      font: 700 19px "Space Grotesk", sans-serif; letter-spacing: -.7px;
+    }
+    .brand-icon {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 11px; color: #050913; background: var(--gradient);
+      box-shadow: 0 0 25px rgba(0,240,255,.25); font-weight: 800;
+    }
+    .brand-name span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--muted); font-size: 13px; transition: color .25s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links .nav-cta {
+      padding: 10px 16px; border: 1px solid rgba(0,240,255,.45);
+      border-radius: 8px; color: var(--cyan);
+    }
+    .menu-toggle {
+      display: none; border: 0; background: transparent; color: white;
+      font-size: 24px; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; padding: 150px 0 100px;
+      display: flex; align-items: center; text-align: center; position: relative;
+    }
+    .hero-content { max-width: 900px; margin: 0 auto; }
+    .status {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 30px;
+      padding: 9px 16px; border: 1px solid rgba(0,240,255,.24);
+      border-radius: 50px; background: rgba(0,240,255,.055);
+      color: var(--cyan); font-size: 12px; font-weight: 600;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 50% { opacity: .3; } }
+    .hero h1 {
+      margin-bottom: 25px; font: 700 clamp(43px,7vw,82px)/1.1 "Space Grotesk", sans-serif;
+      letter-spacing: -3px;
+    }
+    .gradient-text {
+      background: linear-gradient(100deg, #00F0FF 10%, #8a55ff 65%, #c18aff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-description {
+      max-width: 760px; margin: 0 auto; color: var(--muted);
+      font-size: 16px; line-height: 1.9;
+    }
+    .hero-buttons {
+      display: flex; justify-content: center; gap: 15px;
+      flex-wrap: wrap; margin-top: 37px;
+    }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       padding: 14px 23px; border-radius: 9px; font-size: 13px;
@@ -143,10 +251,7 @@
     }
 
     /* Leadership */
-    .team-grid {
-      display: grid; grid-template-columns: minmax(260px, 360px);
-      justify-content: center; gap: 17px;
-    }
+    .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
     .team-card {
       padding: 28px 19px; border: 1px solid var(--border); border-radius: 14px;
       background: linear-gradient(145deg,#10182a,#090e1b); text-align: center; transition: .35s;
@@ -380,21 +485,21 @@
     <section id="team">
       <div class="container">
         <div class="section-heading reveal">
-          <span class="eyebrow">Founder-Led Vision</span>
+          <span class="eyebrow">The Founder Behind the Vision</span>
           <h2>Founding <span class="gradient-text">Leadership</span></h2>
-          <p>Nageshwar AI Tech is founded and led independently by Harsh Kumar Jha, who drives the company's technology direction, product vision, and long-term strategy.</p>
+          <p>Nageshwar AI Tech is independently founded and led by Harsh Kumar Jha, who drives the company's vision, technology direction, and long-term strategy.</p>
         </div>
         <div class="team-grid">
           <article class="team-card reveal">
             <div class="avatar">HJ</div>
             <h3>Harsh Kumar Jha</h3>
             <div class="team-role">Sole Founder &amp; CEO</div>
-            <p>Founder-led AI architecture, full-stack systems, research and development, product strategy, and global vision.</p>
+            <p>AI Architecture, Full-Stack Systems &amp; Global Vision</p>
           </article>
         </div>
         <div class="equity-structure reveal">
           <h3>Founder Ownership</h3>
-          <p>Harsh Kumar Jha — 100% Founder Ownership</p>
+          <p>Harsh Kumar Jha — 100% Ownership</p>
         </div>
       </div>
     </section>
@@ -480,5 +585,3 @@
   </script>
 </body>
 </html>
-
-     
