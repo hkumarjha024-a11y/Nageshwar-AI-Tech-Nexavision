@@ -270,6 +270,8 @@
     .team-card h3 { margin-bottom: 5px; font: 600 16px "Space Grotesk", sans-serif; }
     .team-role { margin-bottom: 13px; color: var(--cyan); font-size: 11px; font-weight: 700; }
     .team-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    /* Collaboration form */
+
 
     /* Footer */
     footer { padding: 55px 0 25px; border-top: 1px solid var(--border); background: rgba(5,8,17,.85); }
@@ -350,6 +352,37 @@
       }
       .reveal { opacity: 1; transform: none; }
     }
+
+    .collab-panel { max-width:760px; margin:0 auto; padding:30px; }
+    .collab-title {
+      margin:8px 0 12px; color:var(--text);
+      font:700 clamp(28px,3.5vw,40px)/1.2 "Space Grotesk",sans-serif;
+      letter-spacing:-1px;
+    }
+    .collab-intro { margin-bottom:22px; color:var(--muted); font-size:13px; line-height:1.85; }
+    .rd-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .form-field { display:flex; flex-direction:column; gap:7px; }
+    .form-field.full { grid-column:1/-1; }
+    .form-field label { color:#dce5f7; font-size:11px; font-weight:700; }
+    .form-field input, .form-field select, .form-field textarea {
+      width:100%; padding:12px 13px; outline:none;
+      border:1px solid rgba(255,255,255,.12); border-radius:9px;
+      color:var(--text); background:#080e1c; font:12px Inter,sans-serif;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .form-field select { color-scheme:dark; }
+    .form-field textarea { min-height:100px; resize:vertical; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color:rgba(0,240,255,.65); box-shadow:0 0 0 3px rgba(0,240,255,.08);
+    }
+    .form-submit { margin-top:2px; border:0; cursor:pointer; }
+    .form-note { margin-top:13px; color:var(--muted); font-size:10px; line-height:1.7; }
+    @media (max-width:650px) {
+      .rd-form { grid-template-columns:1fr; }
+      .form-field.full { grid-column:auto; }
+      .collab-panel { padding:23px; }
+    }
+
   </style>
 </head>
 <body>
@@ -371,6 +404,8 @@
           <a href="#home">Home</a>
           <a href="#focus">R&amp;D Focus</a>
           <a href="#values">Our Values</a>
+          <a href="#collaborate">Request a Prototype</a>
+          <a href="#collaborate">Collaborate (2026–33)</a>
           <a href="#team">Leadership</a>
           <a href="#contact" class="nav-cta">Connect With Us</a>
         </div>
@@ -390,7 +425,9 @@
             <i class="fa-brands fa-github"></i> Explore GitHub R&amp;D <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
           <a class="btn btn-secondary" href="#focus">Explore Our Vision <i class="fa-solid fa-arrow-down"></i></a>
+          <a class="btn btn-prototype" href="#collaborate">Request a Free R&amp;D Prototype <i class="fa-solid fa-arrow-down"></i></a>
         </div>
+        <p class="hero-status-note"><strong>2026–2033 R&amp;D Phase:</strong> Free Open-Source &amp; Creator Prototypes Open <span aria-hidden="true">|</span> <strong>Commercial Launch:</strong> 2034</p>
       </div>
     </section>
 
@@ -482,6 +519,46 @@
       </div>
     </section>
 
+    <section class="collab-section" id="collaborate">
+      <div class="container">
+        <div class="collab-panel reveal">
+          <span class="slot-badge">● R&amp;D Prototype Slots Open (2026–2032)</span>
+          <h2 class="collab-title">Request a Free <span class="gradient-text">R&amp;D Prototype</span></h2>
+          <p class="collab-intro">Have an innovative idea? While our commercial contracts open in 2034, we are accepting a few free, open-source prototype requests during our 2026–2033 R&amp;D phase.</p>
+          <form class="rd-form" id="rdRequestForm" action="https://formsubmit.co/hkumarjha024@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New R&D Prototype Request - Nageshwar AI Tech">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="form-field">
+              <label for="applicantName">Your Name / Brand Name</label>
+              <input id="applicantName" name="name" type="text" placeholder="Enter your name or brand" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="applicantContact">Email or WhatsApp Number</label>
+              <input id="applicantContact" name="contact" type="text" placeholder="Enter email or WhatsApp number" required>
+            </div>
+            <div class="form-field full">
+              <label for="projectType">Project Type</label>
+              <select id="projectType" name="project_type" required>
+                <option value="" disabled selected>Select a project type</option>
+                <option>Website</option>
+                <option>Web App / Tool</option>
+                <option>Other Idea</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="projectIdea">Brief Project Idea</label>
+              <textarea id="projectIdea" name="message" placeholder="Briefly describe your idea and what you want the prototype to do..." required></textarea>
+            </div>
+            <div class="form-field full">
+              <button class="btn btn-primary form-submit" type="submit">Send Prototype Request <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <p class="form-note">Note: Since we are in our 2026–2033 R&amp;D phase, selected prototypes are engineered 100% FREE (Zero Cost) for our portfolio. If your project matches our current scope, we will contact you via email. Commercial operations open in 2034.</p>
+        </div>
+      </div>
+    </section>
+
+
     <section id="team">
       <div class="container">
         <div class="section-heading reveal">
@@ -520,6 +597,9 @@
           <a href="#home">Home</a>
           <a href="#focus">Research &amp; Development</a>
           <a href="#values">Core Values</a>
+          <a href="#prototypes">R&amp;D Prototypes</a>
+          <a href="#case-studies">Case Studies &amp; Code</a>
+          <a href="#collaborate">Collaborate (2026–33)</a>
           <a href="#team">Leadership Team</a>
         </div>
         <div class="footer-column">
@@ -530,9 +610,9 @@
           <h4>Connect With Us</h4>
           <div class="social-links">
             <a href="https://github.com/hkumarjha024-a11y" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="mailto:hkumarjha024@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <span aria-label="Email"><i class="fa-solid fa-envelope"></i></span>
           </div>
-          <a class="footer-email" href="mailto:hkumarjha024@gmail.com">hkumarjha024@gmail.com</a>
+          <span class="footer-email">hkumarjha024@gmail.com</span>
           <p class="rd-contact-note">Currently in Deep R&amp;D &amp; Open-Source Phase (2026–2033). Global commercial contracts open in 2034.</p>
         </div>
       </div>
@@ -556,6 +636,9 @@
         ? '<i class="fa-solid fa-xmark"></i>'
         : '<i class="fa-solid fa-bars"></i>';
     });
+
+
+    // FormSubmit handles form delivery; no custom submit JavaScript is needed.
 
     // Close mobile navigation after selecting a link
     navLinks.querySelectorAll('a').forEach(link => {
