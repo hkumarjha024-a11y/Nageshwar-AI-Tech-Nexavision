@@ -525,9 +525,7 @@
           <span class="slot-badge">● R&amp;D Prototype Slots Open (2026–2032)</span>
           <h2 class="collab-title">Request a Free <span class="gradient-text">R&amp;D Prototype</span></h2>
           <p class="collab-intro">Have an innovative idea? While our commercial contracts open in 2034, we are accepting a few free, open-source prototype requests during our 2026–2033 R&amp;D phase.</p>
-          <form class="rd-form" id="rdRequestForm" action="https://formsubmit.co/hkumarjha024@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="New R&D Prototype Request - Nageshwar AI Tech">
-            <input type="hidden" name="_captcha" value="false">
+          <form class="rd-form" id="rdRequestForm" onsubmit="sendToGmail(event)">
             <div class="form-field">
               <label for="applicantName">Your Name / Brand Name</label>
               <input id="applicantName" name="name" type="text" placeholder="Enter your name or brand" autocomplete="name" required>
@@ -638,7 +636,33 @@
     });
 
 
-    // FormSubmit handles form delivery; no custom submit JavaScript is needed.
+    // Open the visitor's default email app with the prototype request pre-filled.
+    function sendToGmail(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('applicantName').value.trim();
+      const contact = document.getElementById('applicantContact').value.trim();
+      const projectType = document.getElementById('projectType').value;
+      const projectIdea = document.getElementById('projectIdea').value.trim();
+
+      const subject = 'New R&D Prototype Request - Nageshwar AI Tech';
+      const body = [
+        'New R&D Prototype Request',
+        '',
+        'Name / Brand Name: ' + name,
+        'Contact (Email / WhatsApp): ' + contact,
+        'Project Type: ' + projectType,
+        '',
+        'Brief Project Idea:',
+        projectIdea
+      ].join('\\n');
+
+      window.location.href =
+        'mailto:hkumarjha024@gmail.com?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(body);
+    }
 
     // Close mobile navigation after selecting a link
     navLinks.querySelectorAll('a').forEach(link => {
